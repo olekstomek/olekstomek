@@ -20,7 +20,9 @@ jobs:
           feed_list: "https://www.youtube.com/feeds/videos.xml?channel_id=UCG5-iPOoQ65CKi5YuZXSqqg"
           max_post_count: 5
           date_format: "mmm d, yyyy"
-          template: "- [$title]($url) · $date$newline"
+          # The newline goes before each item, so the first one starts on its own line after
+          # the START comment. Otherwise GitHub reads that line as raw HTML and shows plain markdown.
+          template: "$newline- [$title]($url) · $date"
           commit_message: "Update latest YouTube videos"
           committer_username: "github-actions[bot]"
           committer_email: "41898282+github-actions[bot]@users.noreply.github.com"

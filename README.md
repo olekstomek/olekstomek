@@ -28,12 +28,12 @@ I'm passionate about these topics and always happy to chat about them:
 
 ## 🎬 Latest YouTube videos
 
-<!-- YOUTUBE:START -->- [Projector and light animation setup – Light Move Festival | #łódź](https://www.youtube.com/shorts/wYmocGJ7kQ4) · Sep 28, 2026
+<!-- YOUTUBE:START -->
+- [Projector and light animation setup – Light Move Festival | #łódź](https://www.youtube.com/shorts/wYmocGJ7kQ4) · Sep 28, 2026
 - [Plus Światłowód FTTH 600/100 Mbps speedtest POPC Fiberhost](https://www.youtube.com/watch?v=lFaqMQ0YyjE) · Aug 8, 2026
 - [MiFi - easyconfig project based on OpenWrt 25.12 - simple and functional GUI with connection monitor](https://www.youtube.com/watch?v=bqauOJQtNeI) · Jul 9, 2026
 - [Play Światłowód speedtest 1Gbps POPC Fiberhost](https://www.youtube.com/watch?v=cvmkPM_JS54) · Jun 20, 2026
-- [Jak słuchać #radio bez internetu i bez FM nawet w starym telefonie? #polskieradio #polskieradio24](https://www.youtube.com/shorts/Don_Iv6v4kY) · Mar 26, 2026
-<!-- YOUTUBE:END -->
+- [Jak słuchać #radio bez internetu i bez FM nawet w starym telefonie? #polskieradio #polskieradio24](https://www.youtube.com/shorts/Don_Iv6v4kY) · Mar 26, 2026<!-- YOUTUBE:END -->
 
 ## 📊 GitHub activity
 
