@@ -38,20 +38,26 @@ I'm passionate about these topics and always happy to chat about them:
 
 ## 📊 GitHub activity
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=dark" />
   <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=default" />
   <img alt="olekstomek GitHub streak" src="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=default" />
 </picture>
+</p>
 
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=151515&color=FEFEFE&title_color=FEFEFE&line=FB8C00&point=FEFEFE&area_color=FB8C00" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=FFFEFE&color=151515&title_color=151515&line=FB8C00&point=151515&area_color=FB8C00" />
-  <img alt="olekstomek contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=FFFEFE&color=151515&title_color=151515&line=FB8C00&point=151515&area_color=FB8C00" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/activity-graph-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/activity-graph.svg" />
+  <img alt="olekstomek contribution activity graph" src="https://raw.githubusercontent.com/olekstomek/olekstomek/output/activity-graph.svg" />
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/github-snake.svg" />
   <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/olekstomek/olekstomek/output/github-snake.svg" />
 </picture>
+</p>
