@@ -1,0 +1,28 @@
+name: Latest YouTube videos
+
+# Every Monday at 07:00 UTC. The README is committed only when the list of videos changes.
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          comment_tag_name: YOUTUBE
+          feed_list: "https://www.youtube.com/feeds/videos.xml?channel_id=UCG5-iPOoQ65CKi5YuZXSqqg"
+          max_post_count: 5
+          date_format: "mmm d, yyyy"
+          template: "- [$title]($url) · $date$newline"
+          commit_message: "Update latest YouTube videos"
+          committer_username: "github-actions[bot]"
+          committer_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          # No dummy commits: the weekly snake workflow keeps the repository active.
+          enable_keepalive: false
