@@ -24,7 +24,8 @@ I'm passionate about these topics and always happy to chat about them:
 - 📡 **Mobile networks**: LTE, 5G and how they work under the hood
 - 💡 **Fiber optic networks**: FTTH, GPON and everything in between
 - 🛜 **Home networking and routers**, especially **OpenWrt**
-- 💳 **Banking and payment systems** on the JVM
+- 🏦 **Working in banking**: what building software for banks looks like from the inside
+- 📶 **Software in the telecom industry**: the systems that run operators and their networks
 
 ## 🎬 Latest YouTube videos
 
@@ -37,9 +38,11 @@ I'm passionate about these topics and always happy to chat about them:
 
 ## 📊 GitHub activity
 
-<p align="left">
-  <img src="https://streak-stats.demolab.com/?user=olekstomek&theme=dark" alt="olekstomek GitHub streak" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=olekstomek&hide_border=true&timezone=Europe/Warsaw&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=olekstomek&hide_border=true&timezone=Europe/Warsaw&theme=default" />
+  <img alt="olekstomek GitHub streak" src="https://streak-stats.demolab.com/?user=olekstomek&hide_border=true&timezone=Europe/Warsaw&theme=default" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/github-snake-dark.svg" />
