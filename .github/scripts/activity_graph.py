@@ -1,17 +1,23 @@
-"""Draw the README activity graph: daily contributions over the last N days.
+"""Draw the README activity graph: daily contributions over the last N full days.
 
 Reads the contribution calendar from the GitHub GraphQL API and writes a light
 and a dark SVG, in the colors of the streak card. Standard library only.
 
-Usage: python activity_graph.py <user> <out_dir> [days]
+The range ends yesterday, so the last point is never a day that has only just
+started. Days are counted in the given time zone (the streak card's one by
+default): the range is sent to the API with that zone's UTC offset.
+
+Usage: python activity_graph.py <user> <out_dir> [days] [time_zone]
 Needs GITHUB_TOKEN in the environment.
 """
 import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from html import escape
+from zoneinfo import ZoneInfo
 
 THEMES = {
     "light": {"bg": "#FFFEFE", "text": "#151515", "muted": "#9E9E9E", "grid": "#E4E2E2"},
@@ -20,6 +26,7 @@ THEMES = {
 ACCENT = "#FB8C00"
 WIDTH, HEIGHT = 840, 260
 LEFT, RIGHT, TOP, BOTTOM = 48, 32, 56, 40
+DEFAULT_TZ = "Europe/Warsaw"
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -32,22 +39,44 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 
-def fetch_days(user, days, token):
-    to = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-    start = (to - dt.timedelta(days=days - 1)).replace(hour=0, minute=0, second=0)
+def day_range(days, tz, now=None):
+    """The last `days` full days in `tz`, ending yesterday: (first day, start, end)."""
+    today = (now or dt.datetime.now(tz)).astimezone(tz).date()
+    first = today - dt.timedelta(days=days)
+    start = dt.datetime.combine(first, dt.time(), tz)
+    end = dt.datetime.combine(today, dt.time(), tz) - dt.timedelta(seconds=1)
+    return first, start, end
+
+
+def query_calendar(user, start, end, token):
     body = json.dumps({"query": QUERY, "variables": {
-        "login": user, "from": start.isoformat(), "to": to.isoformat()}}).encode()
+        "login": user, "from": start.isoformat(), "to": end.isoformat()}}).encode()
     req = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
-        "Authorization": f"bearer {token}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.load(resp)
-    if "errors" in data:
+        "Authorization": f"bearer {token}", "Content-Type": "application/json",
+        "User-Agent": "profile-activity-graph"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"GitHub API answered HTTP {e.code}: {e.read()[:500].decode(errors='replace')}")
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise SystemExit(f"Could not reach the GitHub API: {e}")
+    if data.get("errors"):
         raise SystemExit(f"GraphQL error: {data['errors']}")
-    weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    if not (data.get("data") or {}).get("user"):
+        raise SystemExit(f"GitHub user {user!r} not found")
+    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+
+
+def to_points(weeks, first, days):
     counts = {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"]}
-    first = start.date()
-    return [(first + dt.timedelta(days=i), counts.get((first + dt.timedelta(days=i)).isoformat(), 0))
-            for i in range(days)]
+    dates = [first + dt.timedelta(days=i) for i in range(days)]
+    return [(day, counts.get(day.isoformat(), 0)) for day in dates]
+
+
+def fetch_days(user, days, token, tz):
+    first, start, end = day_range(days, tz)
+    return to_points(query_calendar(user, start, end, token), first, days)
 
 
 def nice_max(value):
@@ -107,7 +136,11 @@ def render(points, theme, title):
 def main():
     user, out_dir = sys.argv[1], sys.argv[2]
     days = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-    points = fetch_days(user, days, os.environ["GITHUB_TOKEN"])
+    tz = ZoneInfo(sys.argv[4] if len(sys.argv) > 4 else DEFAULT_TZ)
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise SystemExit("GITHUB_TOKEN is not set")
+    points = fetch_days(user, days, token, tz)
     title = f"Contributions in the last {days} days"
     os.makedirs(out_dir, exist_ok=True)
     for theme, name in (("light", "activity-graph.svg"), ("dark", "activity-graph-dark.svg")):
