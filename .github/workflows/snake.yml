@@ -25,7 +25,10 @@ jobs:
 
       - name: Publish to the output branch
         run: |
-          cd dist
+          # dist/ is owned by root (the snk action runs in Docker), so publish from a fresh folder.
+          mkdir out
+          cp dist/github-snake.svg dist/github-snake-dark.svg out/
+          cd out
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
