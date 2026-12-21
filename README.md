@@ -24,7 +24,8 @@ I'm passionate about these topics and always happy to chat about them:
 - 📡 **Mobile networks**: LTE, 5G and how they work under the hood
 - 💡 **Fiber optic networks**: FTTH, GPON and everything in between
 - 🛜 **Home networking and routers**, especially **OpenWrt**
-- 💳 **Banking and payment systems** on the JVM
+- 🏦 **Working in banking**: what building software for banks looks like from the inside
+- 📶 **Software in the telecom industry**: the systems that run operators and their networks
 
 ## 🎬 Latest YouTube videos
 
@@ -37,9 +38,17 @@ I'm passionate about these topics and always happy to chat about them:
 
 ## 📊 GitHub activity
 
-<p align="left">
-  <img src="https://streak-stats.demolab.com/?user=olekstomek&theme=dark" alt="olekstomek GitHub streak" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=default" />
+  <img alt="olekstomek GitHub streak" src="https://streak-stats.demolab.com/?user=olekstomek&mode=weekly&hide_border=true&timezone=Europe/Warsaw&theme=default" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=151515&color=FEFEFE&title_color=FEFEFE&line=FB8C00&point=FEFEFE&area_color=FB8C00" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=FFFEFE&color=151515&title_color=151515&line=FB8C00&point=151515&area_color=FB8C00" />
+  <img alt="olekstomek contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=olekstomek&hide_border=true&area=true&radius=4&custom_title=Contributions%20in%20the%20last%2030%20days&days=30&bg_color=FFFEFE&color=151515&title_color=151515&line=FB8C00&point=151515&area_color=FB8C00" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/olekstomek/olekstomek/output/github-snake-dark.svg" />
